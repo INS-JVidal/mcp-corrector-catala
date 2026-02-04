@@ -11,6 +11,20 @@ An MCP (Model Context Protocol) server that corrects Catalan text containing Eng
 - **Accurate Offsets**: All corrections map precisely to original document positions
 - **Catalan Variants**: Supports general, Valencian, and Balearic variants
 
+## Quick Start
+
+```bash
+# Install and setup
+uv sync && uv pip install -e .
+docker compose up -d
+
+# Run the MCP server
+uv run python -m corrector.server
+
+# Run tests
+uv run pytest tests/ -v
+```
+
 ## Architecture
 
 ```
