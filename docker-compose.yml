@@ -1,0 +1,16 @@
+services:
+  languagetool:
+    image: erikvl87/languagetool:latest
+    container_name: languagetool-cat-en
+    ports:
+      - "8011:8010"
+    environment:
+      - Java_Xms=512m
+      - Java_Xmx=2g
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8011/v2/languages"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 45s
+    restart: unless-stopped

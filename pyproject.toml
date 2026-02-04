@@ -1,0 +1,17 @@
+[project]
+name = "mcp-corrector-catala"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "fastmcp>=2.14.5",
+    "httpx>=0.28.1",
+    "lingua-language-detector>=2.1.1",
+    "rapidfuzz>=3.14.3",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.0.2",
+]
