@@ -1,7 +1,7 @@
 [project]
 name = "mcp-corrector-catala"
 version = "0.1.0"
-description = "Add your description here"
+description = "MCP server for correcting Catalan text with English technical terms"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
@@ -10,6 +10,16 @@ dependencies = [
     "lingua-language-detector>=2.1.1",
     "rapidfuzz>=3.14.3",
 ]
+
+[project.scripts]
+corrector = "corrector.server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
 
 [dependency-groups]
 dev = [

@@ -6,20 +6,20 @@ import json
 import httpx
 from fastmcp import FastMCP
 
-from preprocessor import preprocess
-from text_spans import filter_matches_in_spans
-from english_detector import load_dictionary
-from match_filter import (
+from corrector.preprocessor import preprocess
+from corrector.text_spans import filter_matches_in_spans
+from corrector.english_detector import load_dictionary
+from corrector.match_filter import (
     partition_matches,
     build_english_check_payload,
     remap_english_matches,
     merge_and_sort_matches,
 )
-from comment_extractor import (
+from corrector.comment_extractor import (
     classify_all_comments,
     get_lingua_detector,
 )
-from comment_checker import (
+from corrector.comment_checker import (
     build_comment_batch,
     remap_comment_matches,
     filter_comment_matches_in_segment_bounds,
@@ -321,10 +321,10 @@ async def corregir_text_mixt(
 
                     rule_id = match.get("rule", {}).get("id", "")
                     if rule_id == "MORFOLOGIK_RULE_CA_ES":
-                        from english_detector import is_likely_english_term
+                        from corrector.english_detector import is_likely_english_term
                         is_english, matched_term = is_likely_english_term(word, dictionary)
                         if is_english:
-                            from match_filter import EnglishWord
+                            from corrector.match_filter import EnglishWord
                             # Add to English terms to check
                             en_word = EnglishWord(
                                 word=word,
@@ -425,7 +425,8 @@ async def corregir_text_mixt(
 
 
 # --- Entry point ---
-if __name__ == "__main__":
+def main():
+    """Entry point for the MCP server."""
     transport = "stdio"
     port = None
 
@@ -440,3 +441,7 @@ if __name__ == "__main__":
         mcp.run(transport="stdio")
     else:
         mcp.run(transport=transport, port=port)
+
+
+if __name__ == "__main__":
+    main()

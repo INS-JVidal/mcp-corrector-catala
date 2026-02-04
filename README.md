@@ -15,7 +15,7 @@ An MCP (Model Context Protocol) server that corrects Catalan text containing Eng
 
 ```
 Claude (Code CLI or claude.ai)
-  → MCP Server (server.py, Python + FastMCP)
+  → MCP Server (src/corrector/server.py, Python + FastMCP)
     → LanguageTool Docker (localhost:8011)
 ```
 
@@ -53,7 +53,7 @@ curl http://localhost:8011/v2/languages | head
 ### Register with Claude Code
 
 ```bash
-claude mcp add corrector-catala -- uv run --directory /path/to/mcp-corrector-dual-cat-en server.py
+claude mcp add corrector-catala -- uv run python -m corrector.server
 ```
 
 ## Usage
@@ -107,10 +107,10 @@ List available languages on the LanguageTool server.
 
 ```bash
 # stdio transport (for Claude Code CLI)
-uv run server.py
+uv run python -m corrector.server
 
 # HTTP transport (for claude.ai via ngrok)
-uv run server.py --transport streamable-http --port 8000
+uv run python -m corrector.server --transport streamable-http --port 8000
 ```
 
 ## Configuration
@@ -137,7 +137,7 @@ The preprocessor detects and blanks these patterns to prevent false positives:
 
 ## English Term Dictionary
 
-The `terms_en.txt` file contains ~980 technical terms. The system:
+The `data/terms_en.txt` file contains ~980 technical terms. The system:
 
 1. Lets LanguageTool flag unknown words
 2. Checks if flagged word is in the English dictionary
@@ -163,21 +163,30 @@ uv run pytest tests/test_phase3.py -v
 ### Project Structure
 
 ```
-├── server.py              # MCP server and tool definitions
-├── preprocessor.py        # Phase 1: code detection and blanking
-├── text_spans.py          # Span utilities (merge, blank, filter)
-├── english_detector.py    # Phase 2: English dictionary and fuzzy matching
-├── match_filter.py        # Phase 2: match partitioning and remapping
-├── comment_extractor.py   # Phase 3: string-aware comment parser
-├── comment_checker.py     # Phase 3: comment batching and routing
-├── terms_en.txt           # English technical terms dictionary
-├── docker-compose.yml     # LanguageTool Docker config
+├── src/
+│   └── corrector/
+│       ├── __init__.py           # Package exports
+│       ├── server.py             # MCP server and tool definitions
+│       ├── preprocessor.py       # Phase 1: code detection and blanking
+│       ├── text_spans.py         # Span utilities (merge, blank, filter)
+│       ├── english_detector.py   # Phase 2: English dictionary and fuzzy matching
+│       ├── match_filter.py       # Phase 2: match partitioning and remapping
+│       ├── comment_extractor.py  # Phase 3: string-aware comment parser
+│       └── comment_checker.py    # Phase 3: comment batching and routing
+├── data/
+│   └── terms_en.txt              # English technical terms dictionary
 ├── tests/
-│   ├── test_phase1.py     # Blanking tests
-│   ├── test_phase2.py     # English term routing tests
-│   ├── test_phase3.py     # Comment extraction tests
-│   └── test_document_phases.py  # Integration tests
-└── plans/                 # Implementation design documents
+│   ├── conftest.py               # pytest configuration
+│   ├── test_phase1.py            # Blanking tests
+│   ├── test_phase2.py            # English term routing tests
+│   ├── test_phase3.py            # Comment extraction tests
+│   └── test_document_phases.py   # Integration tests
+├── docs/
+│   ├── CLAUDE.md                 # Project instructions
+│   └── plans/                    # Implementation design documents
+├── pyproject.toml
+├── docker-compose.yml            # LanguageTool Docker config
+└── README.md
 ```
 
 ## Dependencies

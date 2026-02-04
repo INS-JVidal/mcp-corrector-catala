@@ -9,8 +9,8 @@ This module handles Phase 1 of the correction pipeline:
 
 import re
 from dataclasses import dataclass, field
-from text_spans import Span, merge_spans, blank_spans
-from comment_extractor import (
+from corrector.text_spans import Span, merge_spans, blank_spans
+from corrector.comment_extractor import (
     CommentSegment,
     detect_code_language,
     extract_comments_from_code,

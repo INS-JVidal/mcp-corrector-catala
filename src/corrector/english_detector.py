@@ -33,7 +33,7 @@ def load_dictionary(path: str | Path | None = None) -> set[str]:
         return _dictionary
 
     if path is None:
-        path = Path(__file__).parent / "terms_en.txt"
+        path = Path(__file__).parent.parent.parent / "data" / "terms_en.txt"
     else:
         path = Path(path)
 

@@ -20,8 +20,8 @@ import json
 # Set LT URL for tests before importing server modules
 os.environ["LANGUAGETOOL_URL"] = "http://localhost:8011"
 
-from text_spans import Span, merge_spans, blank_spans, overlaps_any_span, filter_matches_in_spans
-from preprocessor import (
+from corrector.text_spans import Span, merge_spans, blank_spans, overlaps_any_span, filter_matches_in_spans
+from corrector.preprocessor import (
     preprocess,
     find_code_block_spans,
     find_inline_code_spans,

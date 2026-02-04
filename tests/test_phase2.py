@@ -20,7 +20,7 @@ import json
 # Set LT URL for tests before importing server modules
 os.environ["LANGUAGETOOL_URL"] = "http://localhost:8011"
 
-from english_detector import (
+from corrector.english_detector import (
     load_dictionary,
     clear_dictionary_cache,
     is_english_term,
@@ -28,7 +28,7 @@ from english_detector import (
     is_likely_english_term,
     normalize_for_lookup,
 )
-from match_filter import (
+from corrector.match_filter import (
     partition_matches,
     build_english_check_payload,
     remap_english_matches,
@@ -37,8 +37,8 @@ from match_filter import (
     FilterResult,
     CA_SPELLING_RULE,
 )
-from preprocessor import preprocess
-from text_spans import filter_matches_in_spans
+from corrector.preprocessor import preprocess
+from corrector.text_spans import filter_matches_in_spans
 
 
 # --- Test Configuration ---
@@ -416,7 +416,7 @@ class TestOffsetRemapping:
 
     def test_remap_single_match(self):
         """Single match should be remapped correctly."""
-        from match_filter import EnglishCheckMapping
+        from corrector.match_filter import EnglishCheckMapping
 
         mapping = [EnglishCheckMapping("calback", 0, 10, 7)]
 
@@ -435,7 +435,7 @@ class TestOffsetRemapping:
 
     def test_remap_multiple_matches(self):
         """Multiple matches should be remapped correctly."""
-        from match_filter import EnglishCheckMapping
+        from corrector.match_filter import EnglishCheckMapping
 
         mapping = [
             EnglishCheckMapping("calback", 0, 10, 7),

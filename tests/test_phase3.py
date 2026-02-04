@@ -19,7 +19,7 @@ import json
 # Set LT URL for tests before importing server modules
 os.environ["LANGUAGETOOL_URL"] = "http://localhost:8011"
 
-from comment_extractor import (
+from corrector.comment_extractor import (
     extract_comments_from_code,
     detect_code_language,
     classify_comment_language,
@@ -30,12 +30,12 @@ from comment_extractor import (
     clear_lingua_detector,
     CommentSegment,
 )
-from comment_checker import (
+from corrector.comment_checker import (
     build_comment_batch,
     remap_comment_matches,
     filter_comment_matches_in_segment_bounds,
 )
-from preprocessor import preprocess
+from corrector.preprocessor import preprocess
 
 
 # --- Test Configuration ---

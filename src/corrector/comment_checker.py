@@ -7,7 +7,7 @@ This module handles:
 """
 
 from dataclasses import dataclass
-from comment_extractor import CommentSegment
+from corrector.comment_extractor import CommentSegment
 
 
 @dataclass

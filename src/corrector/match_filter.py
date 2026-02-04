@@ -7,7 +7,7 @@ This module handles Phase 2 of the correction pipeline:
 """
 
 from dataclasses import dataclass
-from english_detector import is_likely_english_term, load_dictionary
+from corrector.english_detector import is_likely_english_term, load_dictionary
 
 # LanguageTool rule IDs for spelling errors
 CA_SPELLING_RULE = "MORFOLOGIK_RULE_CA_ES"

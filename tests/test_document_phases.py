@@ -19,8 +19,8 @@ from pathlib import Path
 
 os.environ["LANGUAGETOOL_URL"] = "http://localhost:8011"
 
-from text_spans import Span, merge_spans, filter_matches_in_spans
-from preprocessor import preprocess, find_code_block_spans, find_inline_code_spans
+from corrector.text_spans import Span, merge_spans, filter_matches_in_spans
+from corrector.preprocessor import preprocess, find_code_block_spans, find_inline_code_spans
 
 
 LT_URL = "http://localhost:8011"
